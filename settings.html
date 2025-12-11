@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Settings - Naresh i Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./src/mobile-style.css">
+    <style>
+        /* Settings Page Specific Styles */
+        .settings-container {
+            padding: 16px;
+        }
+
+        .settings-section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .settings-list {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .setting-item:active {
+            background: var(--light-bg);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .setting-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .setting-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 4px 0;
+        }
+
+        .setting-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .setting-right {
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-color);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.toggle-slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked+.toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .custom-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .custom-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .radio-option input:checked+.custom-radio {
+            border-color: var(--primary-color);
+        }
+
+        .radio-option input:checked+.custom-radio::after {
+            opacity: 1;
+        }
+
+        .radio-label {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        /* Select Dropdown */
+        .select-wrapper {
+            position: relative;
+            width: 150px;
+        }
+
+        .select-wrapper select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--light-bg);
+            color: var(--text-primary);
+            font-size: 14px;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .select-wrapper::after {
+            content: '▾';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        /* Slider */
+        .slider-container {
+            width: 150px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 4px;
+            background: var(--border-color);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-top: 8px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .action-btn {
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+        }
+
+        /* Settings Modal */
+        .settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--card-bg);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            animation: slideUp 0.3s ease;
+        }
+
+        .settings-modal.active {
+            display: flex;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .modal-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-actions {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-cancel,
+        .btn-save {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: var(--light-bg);
+            color: var(--text-secondary);
+        }
+
+        .btn-save {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .settings-container {
+                padding: 12px;
+            }
+
+            .setting-item {
+                padding: 16px;
+            }
+
+            .section-header {
+                margin-bottom: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="modal-header">
+            <h3 id="modalTitle">Settings</h3>
+            <button class="close-modal" id="closeModal">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+        <div class="modal-content" id="modalContent">
+            <!-- Modal content will be loaded here -->
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-save" onclick="saveSettings()">Save</button>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="mobile-app">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="goBack()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <h1 class="page-title">Settings</h1>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" onclick="resetSettings()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="settings-container">
+
+                <!-- Account Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h2 class="section-title">Account</h2>
+                    </div>
+                    <div class="settings-list">
+                        <div class="setting-item" onclick="openSetting('profile')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-person-circle"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Profile Information</h4>
+                                    <p>Update your personal details</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('security')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-shield"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Security</h4>
+                                    <p>Change password, 2FA</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('privacy')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-lock"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Privacy</h4>
+                                    <p>Manage your privacy settings</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h2 class="section-title">App Settings</h2>
+                    </div>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-bell"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Notifications</h4>
+                                    <p>Manage app notifications</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="notificationsToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('appearance')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-palette"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Appearance</h4>
+                                    <p>Theme, font size</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('language')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-translate"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Language</h4>
+                                    <p>App language settings</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <div class="select-wrapper">
+                                    <select id="languageSelect">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="te">Telugu</option>
+                                        <option value="ta">Tamil</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('data')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-database"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Data & Storage</h4>
+                                    <p>Clear cache, manage storage</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h2 class="section-title">Study Settings</h2>
+                    </div>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-volume-up"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Auto-play Videos</h4>
+                                    <p>Play next video automatically</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoplayToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-download"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Download Quality</h4>
+                                    <p>Video download quality</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <div class="select-wrapper">
+                                    <select id="qualitySelect">
+                                        <option value="low">Low (360p)</option>
+                                        <option value="medium" selected>Medium (720p)</option>
+                                        <option value="high">High (1080p)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('reminders')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-clock"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Study Reminders</h4>
+                                    <p>Set daily study reminders</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-text-left"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Font Size</h4>
+                                    <p>Adjust text size</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <div class="slider-container">
+                                    <input type="range" min="12" max="24" value="16" class="slider" id="fontSizeSlider">
+                                    <div class="slider-value" id="fontSizeValue">16px</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="bi bi-life-preserver"></i>
+                        </div>
+                        <h2 class="section-title">Support</h2>
+                    </div>
+                    <div class="settings-list">
+                        <div class="setting-item" onclick="openSetting('help')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-question-circle"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Help & Support</h4>
+                                    <p>FAQs, contact support</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('feedback')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-chat-left-text"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>Send Feedback</h4>
+                                    <p>Share your suggestions</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="setting-item" onclick="openSetting('about')">
+                            <div class="setting-left">
+                                <div class="setting-icon">
+                                    <i class="bi bi-info-circle"></i>
+                                </div>
+                                <div class="setting-info">
+                                    <h4>About</h4>
+                                    <p>App version, terms</p>
+                                </div>
+                            </div>
+                            <div class="setting-right">
+                                <i class="bi bi-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary" onclick="saveAllSettings()">
+                        <i class="bi bi-check-circle"></i>
+                        Save All Settings
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="exportSettings()">
+                        <i class="bi bi-download"></i>
+                        Export Settings
+                    </button>
+                    <button class="action-btn btn-danger" onclick="logout()">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="mobile-app.html" class="nav-item">
+                <i class="bi bi-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="my-courses.html" class="nav-item">
+                <i class="bi bi-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <i class="bi bi-calendar"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="discussions.html" class="nav-item">
+                <i class="bi bi-chat"></i>
+                <span>Discussions</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="bi bi-person"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Hide loading overlay
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }, 500);
+
+            // Initialize event listeners
+            initializeEventListeners();
+
+            // Load saved settings
+            loadSettings();
+
+            // Show welcome message
+            showToast('Settings loaded successfully!');
+        });
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Close modal
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+
+            // Toggle switches
+            document.getElementById('notificationsToggle').addEventListener('change', function () {
+                saveSetting('notifications', this.checked);
+                showToast(this.checked ? 'Notifications enabled' : 'Notifications disabled');
+            });
+
+            document.getElementById('autoplayToggle').addEventListener('change', function () {
+                saveSetting('autoplay', this.checked);
+                showToast(this.checked ? 'Auto-play enabled' : 'Auto-play disabled');
+            });
+
+            // Language select
+            document.getElementById('languageSelect').addEventListener('change', function () {
+                saveSetting('language', this.value);
+                showToast(`Language changed to ${this.options[this.selectedIndex].text}`);
+            });
+
+            // Quality select
+            document.getElementById('qualitySelect').addEventListener('change', function () {
+                saveSetting('downloadQuality', this.value);
+                showToast(`Download quality set to ${this.options[this.selectedIndex].text}`);
+            });
+
+            // Font size slider
+            document.getElementById('fontSizeSlider').addEventListener('input', function () {
+                const value = this.value + 'px';
+                document.getElementById('fontSizeValue').textContent = value;
+                document.documentElement.style.fontSize = `calc(16px * ${this.value / 16})`;
+                saveSetting('fontSize', this.value);
+            });
+
+            // Close modal when clicking outside
+            document.getElementById('settingsModal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Load saved settings
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('appSettings') || '{}');
+
+            // Apply settings
+            if (settings.notifications !== undefined) {
+                document.getElementById('notificationsToggle').checked = settings.notifications;
+            }
+
+            if (settings.autoplay !== undefined) {
+                document.getElementById('autoplayToggle').checked = settings.autoplay;
+            }
+
+            if (settings.language) {
+                document.getElementById('languageSelect').value = settings.language;
+            }
+
+            if (settings.downloadQuality) {
+                document.getElementById('qualitySelect').value = settings.downloadQuality;
+            }
+
+            if (settings.fontSize) {
+                const slider = document.getElementById('fontSizeSlider');
+                slider.value = settings.fontSize;
+                document.getElementById('fontSizeValue').textContent = settings.fontSize + 'px';
+                document.documentElement.style.fontSize = `calc(16px * ${settings.fontSize / 16})`;
+            }
+        }
+
+        // Save individual setting
+        function saveSetting(key, value) {
+            let settings = JSON.parse(localStorage.getItem('appSettings') || '{}');
+            settings[key] = value;
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+        }
+
+        // Open setting modal
+        function openSetting(setting) {
+            const modal = document.getElementById('settingsModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+
+            switch (setting) {
+                case 'profile':
+                    modalTitle.textContent = 'Profile Information';
+                    modalContent.innerHTML = getProfileSettingsContent();
+                    break;
+                case 'security':
+                    modalTitle.textContent = 'Security Settings';
+                    modalContent.innerHTML = getSecuritySettingsContent();
+                    break;
+                case 'privacy':
+                    modalTitle.textContent = 'Privacy Settings';
+                    modalContent.innerHTML = getPrivacySettingsContent();
+                    break;
+                case 'appearance':
+                    modalTitle.textContent = 'Appearance Settings';
+                    modalContent.innerHTML = getAppearanceSettingsContent();
+                    break;
+                case 'language':
+                    modalTitle.textContent = 'Language Settings';
+                    modalContent.innerHTML = getLanguageSettingsContent();
+                    break;
+                case 'data':
+                    modalTitle.textContent = 'Data & Storage';
+                    modalContent.innerHTML = getDataSettingsContent();
+                    break;
+                case 'reminders':
+                    modalTitle.textContent = 'Study Reminders';
+                    modalContent.innerHTML = getReminderSettingsContent();
+                    break;
+                case 'help':
+                    modalTitle.textContent = 'Help & Support';
+                    modalContent.innerHTML = getHelpSettingsContent();
+                    break;
+                case 'feedback':
+                    modalTitle.textContent = 'Send Feedback';
+                    modalContent.innerHTML = getFeedbackSettingsContent();
+                    break;
+                case 'about':
+                    modalTitle.textContent = 'About';
+                    modalContent.innerHTML = getAboutSettingsContent();
+                    break;
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Get settings content templates
+        function getProfileSettingsContent() {
+            return `
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" value="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" value="john.doe@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-control" value="+91 9876543210">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea class="form-control" rows="3">Passionate software developer learning full-stack development.</textarea>
+                </div>
+            `;
+        }
+
+        function getSecuritySettingsContent() {
+            return `
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" class="form-control" placeholder="Enter current password">
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" class="form-control" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" class="form-control" placeholder="Confirm new password">
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="twoFactorToggle">
+                        <span class="custom-checkbox"></span>
+                        <span>Enable Two-Factor Authentication</span>
+                    </label>
+                </div>
+            `;
+        }
+
+        function getPrivacySettingsContent() {
+            return `
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="custom-checkbox"></span>
+                        <span>Show profile to other students</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="custom-checkbox"></span>
+                        <span>Allow messaging from other students</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span class="custom-checkbox"></span>
+                        <span>Share progress statistics</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Activity Visibility</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="public" checked>
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Public</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="friends">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Friends Only</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="private">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Private</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getAppearanceSettingsContent() {
+            return `
+                <div class="form-group">
+                    <label>Theme</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="theme" value="light" checked>
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Light</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="theme" value="dark">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Dark</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="theme" value="auto">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Auto (System)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Font Size</label>
+                    <div class="slider-container" style="width: 100%;">
+                        <input type="range" min="12" max="24" value="16" class="slider" id="modalFontSize">
+                        <div class="slider-value" id="modalFontValue">16px</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Animation Speed</label>
+                    <div class="slider-container" style="width: 100%;">
+                        <input type="range" min="1" max="5" value="3" class="slider" id="animationSpeed">
+                        <div class="slider-value" id="animationValue">Normal</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getLanguageSettingsContent() {
+            return `
+                <div class="form-group">
+                    <label>App Language</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="appLanguage" value="en" checked>
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">English</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="appLanguage" value="hi">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Hindi</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="appLanguage" value="te">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Telugu</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="appLanguage" value="ta">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Tamil</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Content Language</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="contentLanguage" value="en" checked>
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">English</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="contentLanguage" value="hi">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Hindi Subtitles</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getDataSettingsContent() {
+            const cacheSize = (Math.random() * 50 + 10).toFixed(1);
+            return `
+                <div class="form-group">
+                    <h4 style="margin-bottom: 16px;">Storage Usage</h4>
+                    <div style="background: var(--light-bg); padding: 16px; border-radius: 12px; margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>Cache</span>
+                            <span>${cacheSize} MB</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Downloads</span>
+                            <span>245 MB</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button class="action-btn btn-secondary" style="width: 100%; margin-bottom: 12px;" onclick="clearCache()">
+                        <i class="bi bi-trash"></i>
+                        Clear Cache
+                    </button>
+                    <button class="action-btn btn-secondary" style="width: 100%;" onclick="clearDownloads()">
+                        <i class="bi bi-trash"></i>
+                        Clear Downloads
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Auto-clear Cache</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="autoClear" value="weekly" checked>
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Weekly</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="autoClear" value="monthly">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Monthly</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="autoClear" value="never">
+                            <span class="custom-radio"></span>
+                            <span class="radio-label">Never</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getReminderSettingsContent() {
+            return `
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="custom-checkbox"></span>
+                        <span>Daily Study Reminders</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Reminder Time</label>
+                    <input type="time" class="form-control" value="19:00">
+                </div>
+                <div class="form-group">
+                    <label>Days</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <label class="checkbox-label" style="flex: 1; min-width: 80px;">
+                            <input type="checkbox" checked>
+                            <span class="custom-checkbox"></span>
+                            <span>Mon</span>
+                        </label>
+                        <label class="checkbox-label" style="flex: 1; min-width: 80px;">
+                            <input type="checkbox" checked>
+                            <span class="custom-checkbox"></span>
+                            <span>Tue</span>
+                        </label>
+                        <label class="checkbox-label" style="flex: 1; min-width: 80px;">
+                            <input type="checkbox" checked>
+                            <span class="custom-checkbox"></span>
+                            <span>Wed</span>
+                        </label>
+                        <label class="checkbox-label" style="flex: 1; min-width: 80px;">
+                            <input type="checkbox" checked>
+                            <span class="custom-checkbox"></span>
+                            <span>Thu</span>
+                        </label>
+                        <label class="checkbox-label" style="flex: 1; min-width: 80px;">
+                            <input type="checkbox" checked>
+                            <span class="custom-checkbox"></span>
+                            <span>Fri</span>
+                        </label>
+                        <label class="checkbox-label" style="flex: 1; min-width: 80px;">
+                            <input type="checkbox">
+                            <span class="custom-checkbox"></span>
+                            <span>Sat</span>
+                        </label>
+                        <label class="checkbox-label" style="flex: 1; min-width: 80px;">
+                            <input type="checkbox">
+                            <span class="custom-checkbox"></span>
+                            <span>Sun</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getHelpSettingsContent() {
+            return `
+                <div class="form-group">
+                    <h4 style="margin-bottom: 12px;">Frequently Asked Questions</h4>
+                    <div style="background: var(--light-bg); padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">How to reset my password?</div>
+                        <div style="font-size: 14px; color: var(--text-secondary);">Go to Profile → Security → Change Password</div>
+                    </div>
+                    <div style="background: var(--light-bg); padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">How to download course materials?</div>
+                        <div style="font-size: 14px; color: var(--text-secondary);">Go to Resources → Select file → Click Download</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button class="action-btn btn-primary" style="width: 100%; margin-bottom: 12px;" onclick="contactSupport()">
+                        <i class="bi bi-headset"></i>
+                        Contact Support
+                    </button>
+                    <button class="action-btn btn-secondary" style="width: 100%;" onclick="viewFAQs()">
+                        <i class="bi bi-question-circle"></i>
+                        View All FAQs
+                    </button>
+                </div>
+            `;
+        }
+
+        function getFeedbackSettingsContent() {
+            return `
+                <div class="form-group">
+                    <label>Feedback Type</label>
+                    <select class="form-control">
+                        <option>Suggestion</option>
+                        <option>Bug Report</option>
+                        <option>Feature Request</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Feedback</label>
+                    <textarea class="form-control" rows="5" placeholder="Please share your feedback..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Email (Optional)</label>
+                    <input type="email" class="form-control" placeholder="Enter email if you want a response">
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="custom-checkbox"></span>
+                        <span>Include app logs for debugging</span>
+                    </label>
+                </div>
+            `;
+        }
+
+        function getAboutSettingsContent() {
+            return `
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <div style="font-size: 48px; color: var(--primary-color); margin-bottom: 16px;">
+                        <i class="bi bi-laptop"></i>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">Naresh i Technologies</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 4px;">Version 2.1.0</p>
+                    <p style="color: var(--text-secondary);">Build 2024.12.14</p>
+                </div>
+                <div class="form-group">
+                    <button class="action-btn btn-secondary" style="width: 100%; margin-bottom: 12px;" onclick="checkForUpdates()">
+                        <i class="bi bi-cloud-arrow-down"></i>
+                        Check for Updates
+                    </button>
+                    <button class="action-btn btn-secondary" style="width: 100%; margin-bottom: 12px;" onclick="viewTerms()">
+                        <i class="bi bi-file-text"></i>
+                        Terms of Service
+                    </button>
+                    <button class="action-btn btn-secondary" style="width: 100%;" onclick="viewPrivacyPolicy()">
+                        <i class="bi bi-shield"></i>
+                        Privacy Policy
+                    </button>
+                </div>
+            `;
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('settingsModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Save settings from modal
+        function saveSettings() {
+            showToast('Settings saved successfully!');
+            closeModal();
+        }
+
+        // Save all settings
+        function saveAllSettings() {
+            const settings = {
+                notifications: document.getElementById('notificationsToggle').checked,
+                autoplay: document.getElementById('autoplayToggle').checked,
+                language: document.getElementById('languageSelect').value,
+                downloadQuality: document.getElementById('qualitySelect').value,
+                fontSize: document.getElementById('fontSizeSlider').value
+            };
+
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+            showToast('All settings saved successfully!');
+        }
+
+        // Reset settings
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                localStorage.removeItem('appSettings');
+                loadSettings();
+                showToast('Settings reset to default');
+            }
+        }
+
+        // Export settings
+        function exportSettings() {
+            const settings = localStorage.getItem('appSettings');
+            const blob = new Blob([settings], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'nareshit-settings.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Settings exported successfully!');
+        }
+
+        // Clear cache
+        function clearCache() {
+            showToast('Cache cleared successfully!');
+        }
+
+        // Clear downloads
+        function clearDownloads() {
+            showToast('Downloads cleared successfully!');
+        }
+
+        // Contact support
+        function contactSupport() {
+            showToast('Opening support chat...');
+        }
+
+        // View FAQs
+        function viewFAQs() {
+            showToast('Opening FAQs...');
+        }
+
+        // Check for updates
+        function checkForUpdates() {
+            showToast('Checking for updates...');
+            setTimeout(() => {
+                showToast('You have the latest version!');
+            }, 1000);
+        }
+
+        // View terms
+        function viewTerms() {
+            showToast('Opening terms of service...');
+        }
+
+        // View privacy policy
+        function viewPrivacyPolicy() {
+            showToast('Opening privacy policy...');
+        }
+
+        // Logout
+        function logout() {
+            showToast('Logging out...');
+            if (confirm('Are you sure you want to logout?')) {
+                setTimeout(() => {
+                    showToast('Logged out successfully');
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Navigation
+        function goBack() {
+            showToast('Going back...');
+            setTimeout(() => {
+                window.history.back();
+            }, 300);
+        }
+
+        // Toast notification
+        function showToast(message) {
+            // Remove existing toast
+            const existingToast = document.querySelector('.custom-toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <i class="bi bi-info-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            // Add styles
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--card-bg);
+                color: var(--text-primary);
+                padding: 12px 24px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-heavy);
+                z-index: 2000;
+                font-size: 14px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                opacity: 0;
+                animation: slideUp 0.3s ease forwards;
+            `;
+
+            document.body.appendChild(toast);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideDown 0.3s ease forwards';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

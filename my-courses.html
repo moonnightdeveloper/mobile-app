@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Courses - Naresh i Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./src/mobile-style.css">
+    <link rel="stylesheet" href="./src/courses-style.css">
+    <link rel="icon" href="./image/naresh-it-logo2.png" type="image/png">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="mobile-app">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="window.history.back()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <h1 class="page-title">My Courses</h1>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="filterBtn">
+                        <i class="bi bi-funnel"></i>
+                    </button>
+                    <button class="icon-btn" id="sortBtn">
+                        <i class="bi bi-sort-down"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Course Categories -->
+        <div class="categories-bar">
+            <div class="categories-container">
+                <button class="category-btn active" data-category="all">All Courses</button>
+                <button class="category-btn" data-category="ongoing">Ongoing</button>
+                <button class="category-btn" data-category="completed">Completed</button>
+                <button class="category-btn" data-category="upcoming">Upcoming</button>
+                <button class="category-btn" data-category="favorites">Favorites</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-item">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Total Courses</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Modules</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">65%</div>
+                    <div class="stat-label">Avg Progress</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">120</div>
+                    <div class="stat-label">Hours</div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search courses..." id="courseSearch">
+                    <button class="clear-search" id="clearSearch">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course Cards Grid -->
+            <div class="courses-container">
+                
+                <!-- Course Card 1 -->
+                <div class="course-card detailed" data-category="ongoing" data-level="advanced">
+                    <div class="course-header">
+                        <div class="course-badges">
+                            <span class="badge trending">Trending</span>
+                            <span class="badge level">Advanced</span>
+                        </div>
+                        <button class="favorite-btn active">
+                            <i class="bi bi-heart-fill"></i>
+                        </button>
+                    </div>
+                    <div class="course-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Java Full Stack Development</h3>
+                        <p class="course-description">
+                            Master Java, Spring Boot, Microservices, React, and DevOps
+                        </p>
+                        <div class="course-meta">
+                            <span class="meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>120 hours</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>8 Modules</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-person"></i>
+                                <span>Mr. Rajesh</span>
+                            </span>
+                        </div>
+                        <div class="progress-section">
+                            <div class="progress-header">
+                                <span>Progress</span>
+                                <span class="progress-percent">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>Completed: 5/8 modules</span>
+                                <span>Next: Spring Security</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn-continue">
+                                <i class="bi bi-play-circle"></i>
+                                Continue Learning
+                            </button>
+                            <button class="btn-details">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card detailed" data-category="ongoing" data-level="intermediate">
+                    <div class="course-header">
+                        <div class="course-badges">
+                            <span class="badge popular">Popular</span>
+                            <span class="badge level">Intermediate</span>
+                        </div>
+                        <button class="favorite-btn">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="course-icon">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Data Science & Machine Learning</h3>
+                        <p class="course-description">
+                            Python, Pandas, NumPy, Scikit-learn, TensorFlow, and Data Visualization
+                        </p>
+                        <div class="course-meta">
+                            <span class="meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>90 hours</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>6 Modules</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-person"></i>
+                                <span>Ms. Priya</span>
+                            </span>
+                        </div>
+                        <div class="progress-section">
+                            <div class="progress-header">
+                                <span>Progress</span>
+                                <span class="progress-percent">40%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>Completed: 2/6 modules</span>
+                                <span>Next: Machine Learning</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn-continue">
+                                <i class="bi bi-play-circle"></i>
+                                Continue Learning
+                            </button>
+                            <button class="btn-details">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card detailed" data-category="completed" data-level="advanced">
+                    <div class="course-header">
+                        <div class="course-badges">
+                            <span class="badge certified">Certified</span>
+                            <span class="badge level">Advanced</span>
+                        </div>
+                        <button class="favorite-btn active">
+                            <i class="bi bi-heart-fill"></i>
+                        </button>
+                    </div>
+                    <div class="course-icon">
+                        <i class="bi bi-cloud"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">AWS Cloud & DevOps</h3>
+                        <p class="course-description">
+                            AWS Services, Docker, Kubernetes, Jenkins, CI/CD Pipelines
+                        </p>
+                        <div class="course-meta">
+                            <span class="meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>80 hours</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>7 Modules</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-person"></i>
+                                <span>Mr. Kumar</span>
+                            </span>
+                        </div>
+                        <div class="progress-section completed">
+                            <div class="progress-header">
+                                <span>Status</span>
+                                <span class="progress-percent">100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>Completed: Dec 15, 2024</span>
+                                <span>Grade: A+</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn-certificate">
+                                <i class="bi bi-award"></i>
+                                View Certificate
+                            </button>
+                            <button class="btn-details">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-card detailed" data-category="upcoming" data-level="beginner">
+                    <div class="course-header">
+                        <div class="course-badges">
+                            <span class="badge new">New</span>
+                            <span class="badge level">Beginner</span>
+                        </div>
+                        <button class="favorite-btn">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="course-icon">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">React Native Mobile Development</h3>
+                        <p class="course-description">
+                            Build cross-platform mobile apps with React Native and Expo
+                        </p>
+                        <div class="course-meta">
+                            <span class="meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>60 hours</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>5 Modules</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-person"></i>
+                                <span>Mr. Suresh</span>
+                            </span>
+                        </div>
+                        <div class="progress-section upcoming">
+                            <div class="progress-header">
+                                <span>Starts In</span>
+                                <span class="progress-percent">5 days</span>
+                            </div>
+                            <div class="progress-info">
+                                <div class="countdown">
+                                    <div class="countdown-item">
+                                        <span class="countdown-value">05</span>
+                                        <span class="countdown-label">Days</span>
+                                    </div>
+                                    <div class="countdown-item">
+                                        <span class="countdown-value">12</span>
+                                        <span class="countdown-label">Hours</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn-preview">
+                                <i class="bi bi-eye"></i>
+                                Preview Course
+                            </button>
+                            <button class="btn-details">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 5 -->
+                <div class="course-card detailed" data-category="ongoing" data-level="intermediate">
+                    <div class="course-header">
+                        <div class="course-badges">
+                            <span class="badge assignment">Assignment Due</span>
+                            <span class="badge level">Intermediate</span>
+                        </div>
+                        <button class="favorite-btn">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="course-icon">
+                        <i class="bi bi-database"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Database Management Systems</h3>
+                        <p class="course-description">
+                            SQL, NoSQL, Database Design, Optimization, and Administration
+                        </p>
+                        <div class="course-meta">
+                            <span class="meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>70 hours</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>6 Modules</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-person"></i>
+                                <span>Mr. Ravi</span>
+                            </span>
+                        </div>
+                        <div class="progress-section">
+                            <div class="progress-header">
+                                <span>Progress</span>
+                                <span class="progress-percent">30%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>Assignment Due: 2 days</span>
+                                <span>Next: Query Optimization</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn-continue urgent">
+                                <i class="bi bi-exclamation-circle"></i>
+                                Submit Assignment
+                            </button>
+                            <button class="btn-details">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 6 -->
+                <div class="course-card detailed" data-category="completed" data-level="beginner">
+                    <div class="course-header">
+                        <div class="course-badges">
+                            <span class="badge certified">Certified</span>
+                            <span class="badge level">Beginner</span>
+                        </div>
+                        <button class="favorite-btn active">
+                            <i class="bi bi-heart-fill"></i>
+                        </button>
+                    </div>
+                    <div class="course-icon">
+                        <i class="bi bi-code-square"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Web Development Fundamentals</h3>
+                        <p class="course-description">
+                            HTML5, CSS3, JavaScript, Responsive Design, and Git
+                        </p>
+                        <div class="course-meta">
+                            <span class="meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>50 hours</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>4 Modules</span>
+                            </span>
+                            <span class="meta-item">
+                                <i class="bi bi-person"></i>
+                                <span>Ms. Anjali</span>
+                            </span>
+                        </div>
+                        <div class="progress-section completed">
+                            <div class="progress-header">
+                                <span>Status</span>
+                                <span class="progress-percent">100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>Completed: Nov 20, 2024</span>
+                                <span>Grade: A</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn-certificate">
+                                <i class="bi bi-award"></i>
+                                View Certificate
+                            </button>
+                            <button class="btn-details">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">
+                    <i class="bi bi-book"></i>
+                </div>
+                <h3>No Courses Found</h3>
+                <p>Try changing your filters or search term</p>
+                <button class="btn-browse" id="browseCourses">
+                    <i class="bi bi-compass"></i>
+                    Browse All Courses
+                </button>
+            </div>
+
+        </main>
+
+        <!-- Filter Modal -->
+        <div class="filter-modal" id="filterModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Filter Courses</h3>
+                    <button class="close-modal" id="closeFilter">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="filter-section">
+                        <h4>Level</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="level" value="beginner" checked>
+                                <span class="filter-checkbox"></span>
+                                <span>Beginner</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="level" value="intermediate" checked>
+                                <span class="filter-checkbox"></span>
+                                <span>Intermediate</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="level" value="advanced" checked>
+                                <span class="filter-checkbox"></span>
+                                <span>Advanced</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="filter-section">
+                        <h4>Duration</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="duration" value="short" checked>
+                                <span class="filter-checkbox"></span>
+                                <span>Short (&lt; 50 hours)</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="duration" value="medium" checked>
+                                <span class="filter-checkbox"></span>
+                                <span>Medium (50-100 hours)</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="duration" value="long" checked>
+                                <span class="filter-checkbox"></span>
+                                <span>Long (&gt; 100 hours)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="filter-section">
+                        <h4>Sort By</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="sort" value="progress" checked>
+                                <span class="filter-radio"></span>
+                                <span>Progress</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="sort" value="alphabetical">
+                                <span class="filter-radio"></span>
+                                <span>Alphabetical</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="sort" value="date">
+                                <span class="filter-radio"></span>
+                                <span>Enrollment Date</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="sort" value="duration">
+                                <span class="filter-radio"></span>
+                                <span>Duration</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-reset" id="resetFilters">Reset All</button>
+                    <button class="btn-apply" id="applyFilters">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="./mobile-app.html" class="nav-item">
+                <i class="bi bi-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="./my-courses.html" class="nav-item active">
+                <i class="bi bi-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="./schedule.html" class="nav-item">
+                <i class="bi bi-calendar"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="./progress.html" class="nav-item">
+                <i class="bi bi-graph-up"></i>
+                <span>Progress</span>
+            </a>
+            <a href="./profile.html" class="nav-item">
+                <i class="bi bi-person"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./src/courses-script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

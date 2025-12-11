@@ -1,0 +1,23 @@
+
+{
+  "name": "Naresh i Technologies",
+  "short_name": "Naresh iT",
+  "description": "Learn IT courses and track your progress",
+  "start_url": "./mobile-app.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4b56ee",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./image/naresh-it-logo2.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./image/naresh-it-logo2.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

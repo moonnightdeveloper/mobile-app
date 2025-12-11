@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Discussions - Naresh i Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./src/mobile-style.css">
+    <style>
+        /* Discussions Page Specific Styles */
+        .discussions-header {
+            padding: 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: var(--header-height);
+            z-index: 900;
+        }
+
+        .search-discussions {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-discussions input {
+            width: 100%;
+            padding: 14px 50px 14px 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--light-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .search-discussions i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Discussions List */
+        .discussions-container {
+            padding: 16px;
+        }
+
+        .discussion-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .discussion-card:active {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .discussion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .discussion-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 4px 0;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .discussion-badge {
+            padding: 4px 10px;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .discussion-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .discussion-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .discussion-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: rgba(75, 86, 238, 0.1);
+            color: var(--primary-color);
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .discussion-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .stat-item i {
+            font-size: 16px;
+        }
+
+        .stat-item.liked {
+            color: #ff4757;
+        }
+
+        /* New Discussion Button */
+        .new-discussion-btn {
+            position: fixed;
+            bottom: calc(var(--bottom-nav-height) + 20px);
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--shadow-heavy);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .new-discussion-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Discussion Detail Modal */
+        .discussion-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--card-bg);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            animation: slideUp 0.3s ease;
+        }
+
+        .discussion-modal.active {
+            display: flex;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .modal-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .replies-container {
+            margin-top: 24px;
+        }
+
+        .reply-card {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .reply-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reply-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .reply-action {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .reply-action.liked {
+            color: #ff4757;
+        }
+
+        .reply-form {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        .reply-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--light-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+            resize: none;
+            min-height: 100px;
+        }
+
+        .reply-actions-bottom {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .btn-cancel, .btn-submit {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: var(--light-bg);
+            color: var(--text-secondary);
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-discussions {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .empty-discussions h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .empty-discussions p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .discussion-card {
+                padding: 16px;
+            }
+            
+            .discussion-content h3 {
+                font-size: 15px;
+            }
+            
+            .new-discussion-btn {
+                width: 56px;
+                height: 56px;
+                bottom: calc(var(--bottom-nav-height) + 16px);
+                right: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Discussion Detail Modal -->
+    <div class="discussion-modal" id="discussionModal">
+        <div class="modal-header">
+            <h2>Discussion</h2>
+            <button class="close-modal" id="closeDiscussionModal">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+        <div class="modal-content" id="modalDiscussionContent">
+            <!-- Discussion content will be loaded here -->
+        </div>
+        <div class="reply-form">
+            <textarea class="reply-input" placeholder="Write your reply..." id="replyInput"></textarea>
+            <div class="reply-actions-bottom">
+                <button class="btn-cancel" onclick="closeDiscussionModal()">Cancel</button>
+                <button class="btn-submit" onclick="submitReply()">Post Reply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="mobile-app">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="goBack()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <h1 class="page-title">Discussions</h1>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" onclick="refreshDiscussions()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Discussions Header -->
+        <div class="discussions-header">
+            <div class="search-discussions">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search discussions..." id="searchDiscussions" oninput="filterDiscussions()">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterByType('all')">All</button>
+                <button class="filter-tab" onclick="filterByType('questions')">Questions</button>
+                <button class="filter-tab" onclick="filterByType('help')">Help</button>
+                <button class="filter-tab" onclick="filterByType('projects')">Projects</button>
+                <button class="filter-tab" onclick="filterByType('general')">General</button>
+                <button class="filter-tab" onclick="filterByType('my')">My Posts</button>
+            </div>
+        </div>
+
+        <!-- Discussions List -->
+        <main class="app-main">
+            <div class="discussions-container" id="discussionsContainer">
+                
+                <!-- Discussion Card 1 -->
+                <div class="discussion-card" data-type="questions" data-course="java">
+                    <div class="discussion-header">
+                        <div class="discussion-author">
+                            <div class="author-avatar">RS</div>
+                            <div class="author-info">
+                                <h4>Rajesh S.</h4>
+                                <p>2 hours ago • Java Course</p>
+                            </div>
+                        </div>
+                        <span class="discussion-badge">Question</span>
+                    </div>
+                    <div class="discussion-content">
+                        <h3>How to handle multiple database connections in Spring Boot?</h3>
+                        <p>I'm working on a project that needs to connect to multiple databases. What's the best approach to configure multiple DataSource beans in Spring Boot?</p>
+                        <div class="discussion-tags">
+                            <span class="tag">Java</span>
+                            <span class="tag">Spring Boot</span>
+                            <span class="tag">Database</span>
+                        </div>
+                    </div>
+                    <div class="discussion-stats">
+                        <div class="stat-item">
+                            <i class="bi bi-chat"></i>
+                            <span>12 replies</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-eye"></i>
+                            <span>245 views</span>
+                        </div>
+                        <div class="stat-item liked">
+                            <i class="bi bi-heart-fill"></i>
+                            <span>24 likes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussion Card 2 -->
+                <div class="discussion-card" data-type="help" data-course="python">
+                    <div class="discussion-header">
+                        <div class="discussion-author">
+                            <div class="author-avatar">PK</div>
+                            <div class="author-info">
+                                <h4>Priya K.</h4>
+                                <p>5 hours ago • Python Course</p>
+                            </div>
+                        </div>
+                        <span class="discussion-badge">Help Needed</span>
+                    </div>
+                    <div class="discussion-content">
+                        <h3>Pandas dataframe merge issue - duplicate columns</h3>
+                        <p>When merging two dataframes, I'm getting duplicate column names. How can I rename columns during merge or handle duplicates properly?</p>
+                        <div class="discussion-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Pandas</span>
+                            <span class="tag">Data Science</span>
+                        </div>
+                    </div>
+                    <div class="discussion-stats">
+                        <div class="stat-item">
+                            <i class="bi bi-chat"></i>
+                            <span>8 replies</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-eye"></i>
+                            <span>156 views</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-heart"></i>
+                            <span>12 likes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussion Card 3 -->
+                <div class="discussion-card" data-type="projects" data-course="web">
+                    <div class="discussion-header">
+                        <div class="discussion-author">
+                            <div class="author-avatar">AS</div>
+                            <div class="author-info">
+                                <h4>Amit S.</h4>
+                                <p>1 day ago • Web Development</p>
+                            </div>
+                        </div>
+                        <span class="discussion-badge">Project</span>
+                    </div>
+                    <div class="discussion-content">
+                        <h3>E-commerce project using React & Node.js - Need collaborators</h3>
+                        <p>I'm building a full-stack e-commerce platform. Looking for frontend developers experienced in React and backend developers for Node.js.</p>
+                        <div class="discussion-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Collaboration</span>
+                        </div>
+                    </div>
+                    <div class="discussion-stats">
+                        <div class="stat-item">
+                            <i class="bi bi-chat"></i>
+                            <span>24 replies</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-eye"></i>
+                            <span>389 views</span>
+                        </div>
+                        <div class="stat-item liked">
+                            <i class="bi bi-heart-fill"></i>
+                            <span>42 likes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussion Card 4 -->
+                <div class="discussion-card" data-type="general" data-course="all">
+                    <div class="discussion-header">
+                        <div class="discussion-author">
+                            <div class="author-avatar">NK</div>
+                            <div class="author-info">
+                                <h4>Naresh i Tech</h4>
+                                <p>2 days ago • Announcement</p>
+                            </div>
+                        </div>
+                        <span class="discussion-badge">Announcement</span>
+                    </div>
+                    <div class="discussion-content">
+                        <h3>Upcoming Hackathon - Win prizes up to ₹50,000!</h3>
+                        <p>We're organizing a 48-hour hackathon next month. Theme: "Tech for Social Good". Register now to participate and win amazing prizes!</p>
+                        <div class="discussion-tags">
+                            <span class="tag">Hackathon</span>
+                            <span class="tag">Event</span>
+                            <span class="tag">Opportunity</span>
+                        </div>
+                    </div>
+                    <div class="discussion-stats">
+                        <div class="stat-item">
+                            <i class="bi bi-chat"></i>
+                            <span>56 replies</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-eye"></i>
+                            <span>1.2k views</span>
+                        </div>
+                        <div class="stat-item liked">
+                            <i class="bi bi-heart-fill"></i>
+                            <span>128 likes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussion Card 5 -->
+                <div class="discussion-card" data-type="questions" data-course="devops">
+                    <div class="discussion-header">
+                        <div class="discussion-author">
+                            <div class="author-avatar">RK</div>
+                            <div class="author-info">
+                                <h4>Ravi K.</h4>
+                                <p>3 days ago • DevOps</p>
+                            </div>
+                        </div>
+                        <span class="discussion-badge">Question</span>
+                    </div>
+                    <div class="discussion-content">
+                        <h3>Docker vs Kubernetes - When to use which?</h3>
+                        <p>I understand Docker is for containerization and K8s is for orchestration. But in a real project, when should I use just Docker and when do I need Kubernetes?</p>
+                        <div class="discussion-tags">
+                            <span class="tag">DevOps</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Kubernetes</span>
+                        </div>
+                    </div>
+                    <div class="discussion-stats">
+                        <div class="stat-item">
+                            <i class="bi bi-chat"></i>
+                            <span>18 replies</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="bi bi-eye"></i>
+                            <span>312 views</span>
+                        </div>
+                        <div class="stat-item liked">
+                            <i class="bi bi-heart-fill"></i>
+                            <span>36 likes</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-discussions" id="emptyDiscussions" style="display: none;">
+                <div class="empty-icon">
+                    <i class="bi bi-chat"></i>
+                </div>
+                <h3>No Discussions Found</h3>
+                <p>Try changing your filters or start a new discussion</p>
+                <button class="btn-submit" onclick="startNewDiscussion()">
+                    <i class="bi bi-plus"></i>
+                    Start Discussion
+                </button>
+            </div>
+
+        </main>
+
+        <!-- New Discussion Button -->
+        <button class="new-discussion-btn" onclick="startNewDiscussion()">
+            <i class="bi bi-plus-lg"></i>
+        </button>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="mobile-app.html" class="nav-item">
+                <i class="bi bi-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="my-courses.html" class="nav-item">
+                <i class="bi bi-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <i class="bi bi-calendar"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="discussions.html" class="nav-item active">
+                <i class="bi bi-chat"></i>
+                <span>Discussions</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="bi bi-person"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading overlay
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }, 500);
+            
+            // Initialize event listeners
+            initializeEventListeners();
+            
+            // Show welcome message
+            showToast('Discussions loaded successfully!');
+        });
+
+        // Global variables
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Close discussion modal
+            document.getElementById('closeDiscussionModal').addEventListener('click', closeDiscussionModal);
+            
+            // Discussion card click events
+            document.querySelectorAll('.discussion-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    openDiscussion(this);
+                });
+            });
+            
+            // Like button events
+            document.querySelectorAll('.stat-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (this.querySelector('i').classList.contains('bi-heart')) {
+                        likeDiscussion(this);
+                    }
+                });
+            });
+        }
+
+        // Filter discussions
+        function filterDiscussions() {
+            searchQuery = document.getElementById('searchDiscussions').value.toLowerCase();
+            applyFilters();
+        }
+
+        function filterByType(type) {
+            currentFilter = type;
+            
+            // Update active tab
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            applyFilters();
+            showToast(`Showing ${type === 'all' ? 'all discussions' : type + ' discussions'}`);
+        }
+
+        function applyFilters() {
+            const discussions = document.querySelectorAll('.discussion-card');
+            let visibleCount = 0;
+            
+            discussions.forEach(discussion => {
+                const type = discussion.getAttribute('data-type');
+                const course = discussion.getAttribute('data-course');
+                const title = discussion.querySelector('h3').textContent.toLowerCase();
+                const content = discussion.querySelector('p').textContent.toLowerCase();
+                
+                let shouldShow = true;
+                
+                // Apply type filter
+                if (currentFilter !== 'all') {
+                    if (currentFilter === 'my') {
+                        // In real app, check if user is author
+                        shouldShow = Math.random() > 0.5; // Demo
+                    } else if (currentFilter !== type) {
+                        shouldShow = false;
+                    }
+                }
+                
+                // Apply search filter
+                if (searchQuery && !title.includes(searchQuery) && !content.includes(searchQuery)) {
+                    shouldShow = false;
+                }
+                
+                // Show/hide discussion
+                if (shouldShow) {
+                    discussion.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    discussion.style.display = 'none';
+                }
+            });
+            
+            // Show/hide empty state
+            const emptyState = document.getElementById('emptyDiscussions');
+            if (visibleCount === 0) {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        }
+
+        // Open discussion
+        function openDiscussion(discussionCard) {
+            const title = discussionCard.querySelector('h3').textContent;
+            const content = discussionCard.querySelector('p').textContent;
+            const author = discussionCard.querySelector('.author-info h4').textContent;
+            const time = discussionCard.querySelector('.author-info p').textContent;
+            const tags = Array.from(discussionCard.querySelectorAll('.tag')).map(tag => tag.textContent);
+            
+            // Build modal content
+            const modalContent = document.getElementById('modalDiscussionContent');
+            modalContent.innerHTML = `
+                <div class="discussion-card">
+                    <div class="discussion-header">
+                        <div class="discussion-author">
+                            <div class="author-avatar">${author.charAt(0)}</div>
+                            <div class="author-info">
+                                <h4>${author}</h4>
+                                <p>${time}</p>
+                            </div>
+                        </div>
+                        <span class="discussion-badge">${discussionCard.querySelector('.discussion-badge').textContent}</span>
+                    </div>
+                    <div class="discussion-content">
+                        <h3>${title}</h3>
+                        <p>${content}</p>
+                        <div class="discussion-tags">
+                            ${tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="discussion-stats">
+                        <div class="stat-item">
+                            <i class="bi bi-chat"></i>
+                            <span>12 replies</span>
+                        </div>
+                        <div class="stat-item liked">
+                            <i class="bi bi-heart-fill"></i>
+                            <span>24 likes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="replies-container" id="repliesContainer">
+                    <h3 style="margin: 24px 0 16px 0; font-size: 18px;">Replies (3)</h3>
+                    <div class="reply-card">
+                        <div class="reply-header">
+                            <div class="reply-author">
+                                <div class="author-avatar" style="width: 32px; height: 32px; font-size: 12px;">SK</div>
+                                <div class="author-info">
+                                    <h4 style="font-size: 13px;">Suresh K.</h4>
+                                    <p style="font-size: 11px;">Instructor • 1 hour ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="font-size: 14px; color: var(--text-primary);">You can use @ConfigurationProperties to configure multiple DataSource beans. Check the Spring Boot documentation for multi-database setup.</p>
+                        <div class="reply-actions">
+                            <button class="reply-action liked">
+                                <i class="bi bi-heart-fill"></i>
+                                <span>8</span>
+                            </button>
+                            <button class="reply-action">
+                                <i class="bi bi-reply"></i>
+                                <span>Reply</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- More replies would go here -->
+                </div>
+            `;
+            
+            // Show modal
+            document.getElementById('discussionModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Add event listeners to modal actions
+            setTimeout(() => {
+                document.querySelectorAll('.reply-action').forEach(action => {
+                    action.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (this.querySelector('i').classList.contains('bi-heart')) {
+                            likeReply(this);
+                        }
+                    });
+                });
+            }, 100);
+        }
+
+        function closeDiscussionModal() {
+            document.getElementById('discussionModal').classList.remove('active');
+            document.body.style.overflow = '';
+            document.getElementById('replyInput').value = '';
+        }
+
+        // Like functionality
+        function likeDiscussion(likeButton) {
+            const icon = likeButton.querySelector('i');
+            const countSpan = likeButton.querySelector('span');
+            let count = parseInt(countSpan.textContent);
+            
+            if (icon.classList.contains('bi-heart')) {
+                icon.classList.remove('bi-heart');
+                icon.classList.add('bi-heart-fill');
+                likeButton.classList.add('liked');
+                countSpan.textContent = count + 1;
+                showToast('Liked discussion');
+            } else {
+                icon.classList.remove('bi-heart-fill');
+                icon.classList.add('bi-heart');
+                likeButton.classList.remove('liked');
+                countSpan.textContent = count - 1;
+                showToast('Removed like');
+            }
+        }
+
+        function likeReply(likeButton) {
+            const icon = likeButton.querySelector('i');
+            const countSpan = likeButton.querySelector('span');
+            let count = parseInt(countSpan.textContent);
+            
+            if (icon.classList.contains('bi-heart')) {
+                icon.classList.remove('bi-heart');
+                icon.classList.add('bi-heart-fill');
+                likeButton.classList.add('liked');
+                countSpan.textContent = count + 1;
+            } else {
+                icon.classList.remove('bi-heart-fill');
+                icon.classList.add('bi-heart');
+                likeButton.classList.remove('liked');
+                countSpan.textContent = count - 1;
+            }
+        }
+
+        // Submit reply
+        function submitReply() {
+            const replyText = document.getElementById('replyInput').value.trim();
+            if (!replyText) {
+                showToast('Please enter a reply');
+                return;
+            }
+            
+            // Create new reply element
+            const repliesContainer = document.getElementById('repliesContainer');
+            const newReply = document.createElement('div');
+            newReply.className = 'reply-card';
+            newReply.innerHTML = `
+                <div class="reply-header">
+                    <div class="reply-author">
+                        <div class="author-avatar" style="width: 32px; height: 32px; font-size: 12px;">Y</div>
+                        <div class="author-info">
+                            <h4 style="font-size: 13px;">You</h4>
+                            <p style="font-size: 11px;">Just now</p>
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size: 14px; color: var(--text-primary);">${replyText}</p>
+                <div class="reply-actions">
+                    <button class="reply-action liked">
+                        <i class="bi bi-heart-fill"></i>
+                        <span>1</span>
+                    </button>
+                    <button class="reply-action">
+                        <i class="bi bi-reply"></i>
+                        <span>Reply</span>
+                    </button>
+                </div>
+            `;
+            
+            repliesContainer.appendChild(newReply);
+            document.getElementById('replyInput').value = '';
+            showToast('Reply posted successfully!');
+            
+            // Scroll to new reply
+            newReply.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Start new discussion
+        function startNewDiscussion() {
+            showToast('New discussion feature coming soon!');
+            // In a real app, this would open a form to create new discussion
+        }
+
+        // Refresh discussions
+        function refreshDiscussions() {
+            showToast('Refreshing discussions...');
+            // In a real app, this would fetch latest discussions
+        }
+
+        // Navigation
+        function goBack() {
+            showToast('Going back...');
+            setTimeout(() => {
+                window.history.back();
+            }, 300);
+        }
+
+        // Toast notification
+        function showToast(message) {
+            // Remove existing toast
+            const existingToast = document.querySelector('.custom-toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+            
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <i class="bi bi-info-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add styles
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--card-bg);
+                color: var(--text-primary);
+                padding: 12px 24px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-heavy);
+                z-index: 2000;
+                font-size: 14px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                opacity: 0;
+                animation: slideUp 0.3s ease forwards;
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideDown 0.3s ease forwards';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

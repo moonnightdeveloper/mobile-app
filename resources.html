@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Resources - Naresh i Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./src/mobile-style.css">
+    <style>
+        /* Resources Page Specific Styles */
+        .resources-header {
+            padding: 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: var(--header-height);
+            z-index: 900;
+        }
+
+        .search-resources {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-resources input {
+            width: 100%;
+            padding: 14px 50px 14px 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--light-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .search-resources i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .category-tab {
+            padding: 8px 16px;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Resources Grid */
+        .resources-container {
+            padding: 16px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .resource-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:active {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .resource-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .resource-icon.pdf {
+            background: rgba(255, 71, 87, 0.1);
+            color: #ff4757;
+        }
+
+        .resource-icon.video {
+            background: rgba(75, 86, 238, 0.1);
+            color: var(--primary-color);
+        }
+
+        .resource-icon.code {
+            background: rgba(46, 213, 115, 0.1);
+            color: #2ed573;
+        }
+
+        .resource-icon.link {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .resource-badge {
+            padding: 4px 10px;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .resource-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .resource-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .resource-size, .resource-date {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resource-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .resource-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .resource-btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-download {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-preview {
+            background: var(--light-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-open {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Course Sections */
+        .course-section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 0 8px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .view-all {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Quick Stats */
+        .resources-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 16px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin: 16px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 12px 8px;
+            background: var(--light-bg);
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Download Progress */
+        .download-progress {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-heavy);
+            z-index: 100;
+            width: 90%;
+            max-width: 400px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .download-progress.active {
+            display: block;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .progress-percent {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Empty State */
+        .empty-resources {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .empty-resources h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .empty-resources p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .resources-stats {
+                grid-template-columns: repeat(2, 1fr);
+                margin: 12px;
+                padding: 12px;
+            }
+            
+            .resource-card {
+                padding: 16px;
+            }
+            
+            .resource-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .category-tabs {
+                gap: 4px;
+            }
+            
+            .category-tab {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Download Progress -->
+    <div class="download-progress" id="downloadProgress">
+        <div class="progress-header">
+            <h4 id="downloadFileName">Downloading...</h4>
+            <span class="progress-percent" id="downloadPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="downloadProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="progress-info">
+            <span id="downloadSpeed">0 KB/s</span>
+            <span id="downloadTime">Estimating...</span>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="mobile-app">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="goBack()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <h1 class="page-title">Resources</h1>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" onclick="refreshResources()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                    <button class="icon-btn" onclick="toggleViewMode()">
+                        <i class="bi bi-grid"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Resources Header -->
+        <div class="resources-header">
+            <div class="search-resources">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search resources..." id="searchResources" oninput="filterResources()">
+            </div>
+            <div class="category-tabs">
+                <button class="category-tab active" onclick="filterByCategory('all')">All</button>
+                <button class="category-tab" onclick="filterByCategory('pdf')">PDFs</button>
+                <button class="category-tab" onclick="filterByCategory('video')">Videos</button>
+                <button class="category-tab" onclick="filterByCategory('code')">Code</button>
+                <button class="category-tab" onclick="filterByCategory('links')">Links</button>
+                <button class="category-tab" onclick="filterByCategory('my')">My Downloads</button>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="resources-stats">
+            <div class="stat-card">
+                <div class="stat-value">48</div>
+                <div class="stat-label">Total Files</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2.4 GB</div>
+                <div class="stat-label">Total Size</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">156</div>
+                <div class="stat-label">Downloads</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="resources-container" id="resourcesContainer">
+                
+                <!-- Java Course Section -->
+                <div class="course-section">
+                    <div class="section-header">
+                        <h2>Java Full Stack Resources</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    
+                    <!-- Resource 1 -->
+                    <div class="resource-card" data-category="pdf" data-course="java">
+                        <div class="resource-header">
+                            <div class="resource-icon pdf">
+                                <i class="bi bi-file-earmark-pdf"></i>
+                            </div>
+                            <span class="resource-badge">PDF</span>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Spring Boot Complete Reference Guide</h3>
+                            <p>Comprehensive guide covering all Spring Boot features, annotations, and best practices for enterprise applications.</p>
+                            <div class="resource-meta">
+                                <div class="resource-size">
+                                    <i class="bi bi-hdd"></i>
+                                    <span>8.4 MB</span>
+                                </div>
+                                <div class="resource-date">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>Dec 10, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="resource-btn btn-download" onclick="downloadResource(this, 'Spring Boot Guide.pdf')">
+                                <i class="bi bi-download"></i>
+                                Download
+                            </button>
+                            <button class="resource-btn btn-preview" onclick="previewResource(this)">
+                                <i class="bi bi-eye"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resource 2 -->
+                    <div class="resource-card" data-category="video" data-course="java">
+                        <div class="resource-header">
+                            <div class="resource-icon video">
+                                <i class="bi bi-play-circle"></i>
+                            </div>
+                            <span class="resource-badge">Video</span>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Microservices Architecture Tutorial</h3>
+                            <p>Step-by-step video tutorial on building microservices with Spring Cloud, Eureka, and API Gateway.</p>
+                            <div class="resource-meta">
+                                <div class="resource-size">
+                                    <i class="bi bi-hdd"></i>
+                                    <span>245 MB</span>
+                                </div>
+                                <div class="resource-date">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>Dec 5, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="resource-btn btn-download" onclick="downloadResource(this, 'Microservices Tutorial.mp4')">
+                                <i class="bi bi-download"></i>
+                                Download
+                            </button>
+                            <button class="resource-btn btn-preview" onclick="watchVideo(this)">
+                                <i class="bi bi-play"></i>
+                                Watch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Python Course Section -->
+                <div class="course-section">
+                    <div class="section-header">
+                        <h2>Data Science Resources</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    
+                    <!-- Resource 3 -->
+                    <div class="resource-card" data-category="code" data-course="python">
+                        <div class="resource-header">
+                            <div class="resource-icon code">
+                                <i class="bi bi-code-slash"></i>
+                            </div>
+                            <span class="resource-badge">Code</span>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Machine Learning Project Templates</h3>
+                            <p>Ready-to-use Jupyter notebooks for classification, regression, and clustering projects with sample datasets.</p>
+                            <div class="resource-meta">
+                                <div class="resource-size">
+                                    <i class="bi bi-hdd"></i>
+                                    <span>15.2 MB</span>
+                                </div>
+                                <div class="resource-date">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>Dec 8, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="resource-btn btn-download" onclick="downloadResource(this, 'ML Templates.zip')">
+                                <i class="bi bi-download"></i>
+                                Download
+                            </button>
+                            <button class="resource-btn btn-preview" onclick="viewCode(this)">
+                                <i class="bi bi-code-square"></i>
+                                View Code
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resource 4 -->
+                    <div class="resource-card" data-category="links" data-course="python">
+                        <div class="resource-header">
+                            <div class="resource-icon link">
+                                <i class="bi bi-link-45deg"></i>
+                            </div>
+                            <span class="resource-badge">Link</span>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Kaggle Datasets Collection</h3>
+                            <p>Curated list of high-quality datasets for data science projects, updated regularly with new additions.</p>
+                            <div class="resource-meta">
+                                <div class="resource-size">
+                                    <i class="bi bi-globe"></i>
+                                    <span>External Link</span>
+                                </div>
+                                <div class="resource-date">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>Dec 12, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="resource-btn btn-open" onclick="openLink(this)">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                                Open Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Development Section -->
+                <div class="course-section">
+                    <div class="section-header">
+                        <h2>Web Development Resources</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    
+                    <!-- Resource 5 -->
+                    <div class="resource-card" data-category="pdf" data-course="web">
+                        <div class="resource-header">
+                            <div class="resource-icon pdf">
+                                <i class="bi bi-file-earmark-pdf"></i>
+                            </div>
+                            <span class="resource-badge">Cheat Sheet</span>
+                        </div>
+                        <div class="resource-content">
+                            <h3>React Hooks Cheat Sheet</h3>
+                            <p>Quick reference guide for all React hooks with examples, common patterns, and best practices.</p>
+                            <div class="resource-meta">
+                                <div class="resource-size">
+                                    <i class="bi bi-hdd"></i>
+                                    <span>2.1 MB</span>
+                                </div>
+                                <div class="resource-date">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>Dec 7, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <button class="resource-btn btn-download" onclick="downloadResource(this, 'React Hooks Cheat Sheet.pdf')">
+                                <i class="bi bi-download"></i>
+                                Download
+                            </button>
+                            <button class="resource-btn btn-preview" onclick="previewResource(this)">
+                                <i class="bi bi-eye"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-resources" id="emptyResources">
+                <div class="empty-icon">
+                    <i class="bi bi-folder"></i>
+                </div>
+                <h3>No Resources Found</h3>
+                <p>Try changing your filters or check back later for new resources</p>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="mobile-app.html" class="nav-item">
+                <i class="bi bi-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="my-courses.html" class="nav-item">
+                <i class="bi bi-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <i class="bi bi-calendar"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="discussions.html" class="nav-item">
+                <i class="bi bi-chat"></i>
+                <span>Discussions</span>
+            </a>
+            <a href="resources.html" class="nav-item active">
+                <i class="bi bi-folder"></i>
+                <span>Resources</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading overlay
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }, 500);
+            
+            // Initialize event listeners
+            initializeEventListeners();
+            
+            // Show welcome message
+            showToast('Resources loaded successfully!');
+        });
+
+        // Global variables
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let viewMode = 'grid'; // grid or list
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Resource button events
+            document.querySelectorAll('.resource-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        }
+
+        // Filter resources
+        function filterResources() {
+            searchQuery = document.getElementById('searchResources').value.toLowerCase();
+            applyFilters();
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            applyFilters();
+            showToast(`Showing ${category === 'all' ? 'all resources' : category + ' resources'}`);
+        }
+
+        function applyFilters() {
+            const resources = document.querySelectorAll('.resource-card');
+            let visibleCount = 0;
+            
+            resources.forEach(resource => {
+                const category = resource.getAttribute('data-category');
+                const course = resource.getAttribute('data-course');
+                const title = resource.querySelector('h3').textContent.toLowerCase();
+                const content = resource.querySelector('p').textContent.toLowerCase();
+                
+                let shouldShow = true;
+                
+                // Apply category filter
+                if (currentCategory !== 'all') {
+                    if (currentCategory === 'my') {
+                        // In real app, check if user has downloaded
+                        shouldShow = Math.random() > 0.5; // Demo
+                    } else if (currentCategory !== category) {
+                        shouldShow = false;
+                    }
+                }
+                
+                // Apply search filter
+                if (searchQuery && !title.includes(searchQuery) && !content.includes(searchQuery)) {
+                    shouldShow = false;
+                }
+                
+                // Show/hide resource
+                if (shouldShow) {
+                    resource.style.display = 'block';
+                    resource.closest('.course-section').style.display = 'block';
+                    visibleCount++;
+                } else {
+                    resource.style.display = 'none';
+                }
+            });
+            
+            // Hide empty course sections
+            document.querySelectorAll('.course-section').forEach(section => {
+                const visibleResources = section.querySelectorAll('.resource-card[style*="block"]').length;
+                if (visibleResources === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+            
+            // Show/hide empty state
+            const emptyState = document.getElementById('emptyResources');
+            if (visibleCount === 0) {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        }
+
+        // Toggle view mode
+        function toggleViewMode() {
+            const btn = event.currentTarget;
+            const icon = btn.querySelector('i');
+            
+            if (viewMode === 'grid') {
+                viewMode = 'list';
+                icon.classList.remove('bi-grid');
+                icon.classList.add('bi-list');
+                document.getElementById('resourcesContainer').classList.add('list-view');
+                showToast('Switched to list view');
+            } else {
+                viewMode = 'grid';
+                icon.classList.remove('bi-list');
+                icon.classList.add('bi-grid');
+                document.getElementById('resourcesContainer').classList.remove('list-view');
+                showToast('Switched to grid view');
+            }
+        }
+
+        // Download resource
+        function downloadResource(button, filename) {
+            const resourceCard = button.closest('.resource-card');
+            const resourceName = resourceCard.querySelector('h3').textContent;
+            
+            // Show download progress
+            const progress = document.getElementById('downloadProgress');
+            const fileNameElement = document.getElementById('downloadFileName');
+            const percentElement = document.getElementById('downloadPercent');
+            const progressBar = document.getElementById('downloadProgressBar');
+            const speedElement = document.getElementById('downloadSpeed');
+            const timeElement = document.getElementById('downloadTime');
+            
+            fileNameElement.textContent = `Downloading ${filename}`;
+            progress.classList.add('active');
+            
+            // Simulate download progress
+            let progressValue = 0;
+            const speed = 500 + Math.random() * 1500; // Random speed between 500KB/s and 2MB/s
+            const interval = setInterval(() => {
+                progressValue += Math.random() * 10;
+                if (progressValue >= 100) {
+                    progressValue = 100;
+                    clearInterval(interval);
+                    
+                    // Download complete
+                    setTimeout(() => {
+                        progress.classList.remove('active');
+                        showToast(`Downloaded ${resourceName}`);
+                        button.innerHTML = '<i class="bi bi-check-circle"></i> Downloaded';
+                        button.disabled = true;
+                        
+                        // Save to download history
+                        saveDownloadHistory(resourceName, filename);
+                    }, 500);
+                }
+                
+                percentElement.textContent = `${Math.round(progressValue)}%`;
+                progressBar.style.width = `${progressValue}%`;
+                speedElement.textContent = `${Math.round(speed)} KB/s`;
+                
+                const remaining = (100 - progressValue) * 1024 / speed;
+                timeElement.textContent = remaining > 60 
+                    ? `${Math.round(remaining / 60)} min left`
+                    : `${Math.round(remaining)} sec left`;
+            }, 100);
+        }
+
+        function saveDownloadHistory(resourceName, filename) {
+            let downloads = JSON.parse(localStorage.getItem('resourceDownloads') || '[]');
+            downloads.unshift({
+                name: resourceName,
+                file: filename,
+                date: new Date().toISOString(),
+                size: '8.4 MB' // This would be dynamic in real app
+            });
+            
+            // Keep only last 50 downloads
+            if (downloads.length > 50) {
+                downloads = downloads.slice(0, 50);
+            }
+            
+            localStorage.setItem('resourceDownloads', JSON.stringify(downloads));
+        }
+
+        // Preview resource
+        function previewResource(button) {
+            const resourceCard = button.closest('.resource-card');
+            const resourceName = resourceCard.querySelector('h3').textContent;
+            showToast(`Previewing ${resourceName}...`);
+        }
+
+        // Watch video
+        function watchVideo(button) {
+            const resourceCard = button.closest('.resource-card');
+            const resourceName = resourceCard.querySelector('h3').textContent;
+            showToast(`Playing ${resourceName}...`);
+        }
+
+        // View code
+        function viewCode(button) {
+            const resourceCard = button.closest('.resource-card');
+            const resourceName = resourceCard.querySelector('h3').textContent;
+            showToast(`Opening ${resourceName} code...`);
+        }
+
+        // Open link
+        function openLink(button) {
+            const resourceCard = button.closest('.resource-card');
+            const resourceName = resourceCard.querySelector('h3').textContent;
+            showToast(`Opening ${resourceName} in browser...`);
+            
+            // In real app, this would open the actual URL
+            setTimeout(() => {
+                window.open('https://www.kaggle.com/datasets', '_blank');
+            }, 500);
+        }
+
+        // Refresh resources
+        function refreshResources() {
+            showToast('Refreshing resources...');
+            // In a real app, this would fetch latest resources
+        }
+
+        // Navigation
+        function goBack() {
+            showToast('Going back...');
+            setTimeout(() => {
+                window.history.back();
+            }, 300);
+        }
+
+        // Toast notification
+        function showToast(message) {
+            // Remove existing toast
+            const existingToast = document.querySelector('.custom-toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+            
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <i class="bi bi-info-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add styles
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--card-bg);
+                color: var(--text-primary);
+                padding: 12px 24px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-heavy);
+                z-index: 2000;
+                font-size: 14px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                opacity: 0;
+                animation: slideUp 0.3s ease forwards;
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideDown 0.3s ease forwards';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+    <style>
+        /* List view styles */
+        .list-view .course-section {
+            display: block !important;
+        }
+        
+        .list-view .resource-card {
+            margin-bottom: 12px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

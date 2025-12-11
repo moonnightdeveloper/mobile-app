@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Assignments - Naresh i Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./src/mobile-style.css">
+    <style>
+        /* Assignments Page Styles */
+        .assignments-header {
+            padding: 20px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .filter-bar {
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .assignments-list {
+            padding: 0 20px 80px;
+        }
+
+        .assignment-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-light);
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .assignment-card.urgent {
+            border-left-color: var(--danger-color);
+            animation: pulse 2s infinite;
+        }
+
+        .assignment-card.submitted {
+            border-left-color: var(--success-color);
+        }
+
+        .assignment-card.late {
+            border-left-color: var(--warning-color);
+        }
+
+        .assignment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .assignment-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .assignment-course {
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--light-bg);
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .assignment-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+        }
+
+        .status-submitted {
+            background: rgba(67, 160, 71, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-overdue {
+            background: rgba(229, 57, 53, 0.1);
+            color: var(--danger-color);
+        }
+
+        .assignment-details {
+            margin: 15px 0;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .assignment-description {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .assignment-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-view {
+            background: var(--light-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-upload {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-remind {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .submission-info {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .submission-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .submission-grade {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--success-color);
+        }
+
+        .submission-files {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .file-icon {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .file-size {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .file-download {
+            color: var(--primary-color);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .no-assignments {
+            text-align: center;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .no-assignments-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .add-assignment-btn {
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .assignment-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-app">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="goBack()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <h1 class="page-title">Assignments</h1>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" onclick="createAssignment()">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                    <button class="icon-btn" onclick="searchAssignments()">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="assignments-header">
+            <h2>Your Assignments</h2>
+            <p>Track and submit your work</p>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Submitted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Overdue</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterAssignments('all')">All</button>
+            <button class="filter-btn" onclick="filterAssignments('pending')">Pending</button>
+            <button class="filter-btn" onclick="filterAssignments('submitted')">Submitted</button>
+            <button class="filter-btn" onclick="filterAssignments('overdue')">Overdue</button>
+            <button class="filter-btn" onclick="filterAssignments('upcoming')">Upcoming</button>
+            <button class="filter-btn" onclick="filterAssignments('graded')">Graded</button>
+        </div>
+
+        <main class="app-main">
+            <div class="assignments-list" id="assignmentsList">
+                <!-- Assignment 1: Urgent -->
+                <div class="assignment-card urgent" data-status="pending" data-course="java">
+                    <div class="assignment-header">
+                        <div>
+                            <div class="assignment-title">Microservices Architecture Design</div>
+                            <span class="assignment-course">Java Full Stack</span>
+                        </div>
+                        <span class="assignment-status status-pending">Due Today</span>
+                    </div>
+                    
+                    <div class="assignment-details">
+                        <div class="detail-item">
+                            <i class="bi bi-calendar"></i>
+                            <span>Due: Today, 11:59 PM</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-clock"></i>
+                            <span>Estimated: 4 hours</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-file-earmark"></i>
+                            <span>Weight: 15% of final grade</span>
+                        </div>
+                    </div>
+                    
+                    <p class="assignment-description">
+                        Design a microservices architecture for an e-commerce platform. Include service decomposition, communication patterns, and database design.
+                    </p>
+                    
+                    <div class="assignment-actions">
+                        <button class="action-btn btn-submit" onclick="submitAssignment(this)">
+                            <i class="bi bi-upload"></i>
+                            Submit Now
+                        </button>
+                        <button class="action-btn btn-view" onclick="viewAssignment(this)">
+                            <i class="bi bi-eye"></i>
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assignment 2: Submitted -->
+                <div class="assignment-card submitted" data-status="submitted" data-course="datascience">
+                    <div class="assignment-header">
+                        <div>
+                            <div class="assignment-title">Data Analysis Project</div>
+                            <span class="assignment-course">Data Science</span>
+                        </div>
+                        <span class="assignment-status status-submitted">Submitted</span>
+                    </div>
+                    
+                    <div class="assignment-details">
+                        <div class="detail-item">
+                            <i class="bi bi-calendar"></i>
+                            <span>Submitted: Dec 12, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-clock"></i>
+                            <span>Submitted 2 days early</span>
+                        </div>
+                    </div>
+                    
+                    <div class="submission-info">
+                        <div class="submission-header">
+                            <div class="submission-date">Submitted on Dec 12, 2024</div>
+                            <div class="submission-grade">Grade: A (92%)</div>
+                        </div>
+                        <div class="submission-files">
+                            <div class="file-item">
+                                <i class="bi bi-file-text file-icon"></i>
+                                <div class="file-info">
+                                    <div class="file-name">data_analysis_report.pdf</div>
+                                    <div class="file-size">2.4 MB</div>
+                                </div>
+                                <i class="bi bi-download file-download" onclick="downloadFile(this)"></i>
+                            </div>
+                            <div class="file-item">
+                                <i class="bi bi-file-code file-icon"></i>
+                                <div class="file-info">
+                                    <div class="file-name">analysis_code.py</div>
+                                    <div class="file-size">158 KB</div>
+                                </div>
+                                <i class="bi bi-download file-download" onclick="downloadFile(this)"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="assignment-actions">
+                        <button class="action-btn btn-view" onclick="viewFeedback(this)">
+                            <i class="bi bi-chat"></i>
+                            View Feedback
+                        </button>
+                        <button class="action-btn btn-upload" onclick="resubmitAssignment(this)">
+                            <i class="bi bi-arrow-clockwise"></i>
+                            Resubmit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assignment 3: Upcoming -->
+                <div class="assignment-card" data-status="pending" data-course="aws">
+                    <div class="assignment-header">
+                        <div>
+                            <div class="assignment-title">AWS Deployment Project</div>
+                            <span class="assignment-course">AWS Cloud</span>
+                        </div>
+                        <span class="assignment-status status-pending">Due in 3 days</span>
+                    </div>
+                    
+                    <div class="assignment-details">
+                        <div class="detail-item">
+                            <i class="bi bi-calendar"></i>
+                            <span>Due: Dec 17, 2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-clock"></i>
+                            <span>Estimated: 6 hours</span>
+                        </div>
+                    </div>
+                    
+                    <p class="assignment-description">
+                        Deploy a three-tier web application on AWS using EC2, RDS, and S3. Document the architecture and deployment process.
+                    </p>
+                    
+                    <div class="assignment-actions">
+                        <button class="action-btn btn-remind" onclick="setReminder(this)">
+                            <i class="bi bi-bell"></i>
+                            Set Reminder
+                        </button>
+                        <button class="action-btn btn-view" onclick="startAssignment(this)">
+                            <i class="bi bi-play-circle"></i>
+                            Start Working
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assignment 4: Overdue -->
+                <div class="assignment-card late" data-status="overdue" data-course="database">
+                    <div class="assignment-header">
+                        <div>
+                            <div class="assignment-title">Database Normalization</div>
+                            <span class="assignment-course">Database Systems</span>
+                        </div>
+                        <span class="assignment-status status-overdue">Overdue</span>
+                    </div>
+                    
+                    <div class="assignment-details">
+                        <div class="detail-item">
+                            <i class="bi bi-calendar"></i>
+                            <span>Due: Dec 10, 2024 (4 days ago)</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <span>Late penalty: -10% per day</span>
+                        </div>
+                    </div>
+                    
+                    <div class="assignment-actions">
+                        <button class="action-btn btn-submit" onclick="submitLateAssignment(this)">
+                            <i class="bi bi-exclamation-circle"></i>
+                            Submit Now
+                        </button>
+                        <button class="action-btn btn-view" onclick="requestExtension(this)">
+                            <i class="bi bi-clock-history"></i>
+                            Request Extension
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- No Assignments State -->
+            <div class="no-assignments" id="noAssignments" style="display: none;">
+                <div class="no-assignments-icon">
+                    <i class="bi bi-file-earmark-check"></i>
+                </div>
+                <h3>No Assignments Found</h3>
+                <p>You're all caught up! No assignments match your filter.</p>
+                <button class="add-assignment-btn" onclick="createAssignment()">
+                    <i class="bi bi-plus"></i>
+                    Create New Assignment
+                </button>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="mobile-app.html" class="nav-item">
+                <i class="bi bi-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="my-courses.html" class="nav-item">
+                <i class="bi bi-book"></i>
+                <span>Courses</span>
+            </a>
+            <a href="assignments.html" class="nav-item active">
+                <i class="bi bi-clipboard"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="discussions.html" class="nav-item">
+                <i class="bi bi-chat"></i>
+                <span>Discussions</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="bi bi-person"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAssignments();
+        });
+
+        function goBack() {
+            window.history.back();
+        }
+
+        function filterAssignments(filter) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter assignments
+            const assignments = document.querySelectorAll('.assignment-card');
+            let visibleCount = 0;
+            
+            assignments.forEach(assignment => {
+                const status = assignment.dataset.status;
+                let shouldShow = false;
+                
+                switch(filter) {
+                    case 'all':
+                        shouldShow = true;
+                        break;
+                    case 'pending':
+                        shouldShow = status === 'pending';
+                        break;
+                    case 'submitted':
+                        shouldShow = status === 'submitted';
+                        break;
+                    case 'overdue':
+                        shouldShow = status === 'overdue';
+                        break;
+                    case 'upcoming':
+                        shouldShow = status === 'pending' && !assignment.classList.contains('urgent');
+                        break;
+                    case 'graded':
+                        shouldShow = assignment.querySelector('.submission-grade') !== null;
+                        break;
+                }
+                
+                assignment.style.display = shouldShow ? 'block' : 'none';
+                if (shouldShow) visibleCount++;
+            });
+            
+            // Show/hide no assignments state
+            document.getElementById('noAssignments').style.display = 
+                visibleCount === 0 ? 'flex' : 'none';
+        }
+
+        function submitAssignment(button) {
+            const card = button.closest('.assignment-card');
+            const title = card.querySelector('.assignment-title').textContent;
+            showToast(`Submitting "${title}"...`);
+            
+            // Simulate file upload
+            button.innerHTML = '<i class="bi bi-hourglass-split"></i> Uploading...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                card.classList.remove('urgent');
+                card.classList.add('submitted');
+                card.querySelector('.assignment-status').className = 'assignment-status status-submitted';
+                card.querySelector('.assignment-status').textContent = 'Submitted';
+                
+                // Add submission info
+                const submissionHTML = `
+                    <div class="submission-info">
+                        <div class="submission-header">
+                            <div class="submission-date">Submitted just now</div>
+                            <div class="submission-grade">Pending Review</div>
+                        </div>
+                    </div>
+                `;
+                card.querySelector('.assignment-actions').insertAdjacentHTML('beforebegin', submissionHTML);
+                
+                showToast(`${title} submitted successfully!`);
+                button.innerHTML = '<i class="bi bi-check-circle"></i> Submitted';
+            }, 2000);
+        }
+
+        function viewAssignment(button) {
+            const card = button.closest('.assignment-card');
+            const title = card.querySelector('.assignment-title').textContent;
+            showToast(`Opening "${title}" details...`);
+            
+            // In a real app, this would open a detailed view
+            // For now, show a modal
+            const modalHTML = `
+                <div class="assignment-modal">
+                    <div class="modal-content">
+                        <h3>${title}</h3>
+                        <p>Detailed view of assignment requirements and resources.</p>
+                        <button onclick="closeModal()">Close</button>
+                    </div>
+                </div>
+            `;
+            
+            const modal = document.createElement('div');
+            modal.innerHTML = modalHTML;
+            document.body.appendChild(modal);
+            
+            // Add styles
+            modal.querySelector('.assignment-modal').style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                padding: 20px;
+            `;
+            
+            modal.querySelector('.modal-content').style.cssText = `
+                background: var(--card-bg);
+                padding: 30px;
+                border-radius: 15px;
+                max-width: 400px;
+                width: 100%;
+            `;
+        }
+
+        function closeModal() {
+            document.querySelector('.assignment-modal')?.remove();
+        }
+
+        function downloadFile(icon) {
+            const fileItem = icon.closest('.file-item');
+            const fileName = fileItem.querySelector('.file-name').textContent;
+            showToast(`Downloading ${fileName}...`);
+            
+            icon.classList.remove('bi-download');
+            icon.classList.add('bi-hourglass-split');
+            
+            setTimeout(() => {
+                showToast(`${fileName} downloaded!`);
+                icon.classList.remove('bi-hourglass-split');
+                icon.classList.add('bi-download');
+            }, 1500);
+        }
+
+        function createAssignment() {
+            showToast('Creating new assignment...');
+            // In a real app, this would open a form
+        }
+
+        function searchAssignments() {
+            const searchTerm = prompt('Search assignments:');
+            if (searchTerm) {
+                showToast(`Searching for "${searchTerm}"...`);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--card-bg);
+                color: var(--text-primary);
+                padding: 12px 24px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-heavy);
+                z-index: 2000;
+                font-size: 14px;
+                animation: slideUp 0.3s ease;
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function loadAssignments() {
+            // In a real app, this would fetch from API
+            console.log('Assignments loaded');
+        }
+    </script>
+</body>
+</html>
